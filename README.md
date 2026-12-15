@@ -1,21 +1,23 @@
-# jetson lab
+# Jetson Lab
 
-small hardware and Linux projects on Jetson Orin Nano. the Panini clock is active; posture is paused. start with the [return checklist](docs/pick-up-here.md) for hardware experiments.
+Hardware bring-up and Linux projects on an 8 GB NVIDIA Jetson Orin Nano. Read the project notes at [loganhutcheson.com/2026/03/24/jetson-project-1.html](https://loganhutcheson.com/2026/03/24/jetson-project-1.html) or start with the [return checklist](docs/pick-up-here.md) before resuming hardware work.
 
-| folder | what's here |
-| --- | --- |
-| [projects/posture](projects/posture/) | cameras, sensors, pose inference, and a local dashboard |
-| [projects/panini-clock](projects/panini-clock/) | Panini case OLED clock and boot service |
-| [experiments](experiments/) | early C++ messaging prototypes |
-| [docs](docs/) | lab layout and next steps |
+| Folder | Focus | Status |
+| --- | --- | --- |
+| [projects/panini-clock](projects/panini-clock/) | SSD1306 I²C OLED 12-hour clock with NTP-gated systemd boot service | Active |
+| [projects/posture](projects/posture/) | CSI cameras, MPU-6050 IMU, C++20 sensor runtime, Python pose inference, and local dashboard | Paused |
+| [experiments](experiments/) | Early C++ observer and pub/sub messaging prototypes | Archive |
+| [docs](docs/) | Hardware restart checklist and next-project notes | Reference |
 
-## build
+## Build
 
 ```sh
 cmake -S . -B build
 cmake --build build
 ```
 
-this builds the posture C++ runtime and OLED demo. real camera inference runs separately in Python on the Jetson; see the [project guide](projects/posture/README.md).
+Builds the posture C++ runtime and OLED demo. Real camera capture and inference run separately in Python on the Jetson; see [projects/posture/README.md](projects/posture/README.md).
 
-new projects get their own folder under `projects/`. keep hardware setup and dependencies with each project; share code only when another project needs it.
+## Convention
+
+Each project gets its own self-contained folder under `projects/` with its hardware setup and dependencies; code is shared only when two projects need it.
